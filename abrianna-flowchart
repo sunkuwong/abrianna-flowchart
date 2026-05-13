@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Anthropic Sans",sans-serif;background:transparent;color:var(--color-text-primary);padding:12px 0}
+h2{font-size:16px;font-weight:500;margin-bottom:4px;color:var(--color-text-primary)}
+.subtitle{font-size:12px;color:var(--color-text-secondary);margin-bottom:20px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary)}
+.dot{width:10px;height:10px;border-radius:50%}
+svg{width:100%;overflow:visible}
+.node-box{cursor:pointer}
+.node-box:hover rect{opacity:0.85}
+.tenet-label{font-size:11px;font-weight:500;letter-spacing:0.03em}
+.tooltip{position:fixed;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.5;max-width:240px;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:100;color:var(--color-text-primary)}
+.tooltip.visible{opacity:1}
+.tooltip strong{font-weight:500;display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<h2>Order resolution — Bonds of Abrianna</h2>
+<p class="subtitle">Follow this path for any order given to the construct. Click any node for details.</p>
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#4A90C4"></div>Decision</div>
+  <div class="leg"><div class="dot" style="background:#5BA584"></div>Complies</div>
+  <div class="leg"><div class="dot" style="background:#C45A5A"></div>Refuses</div>
+  <div class="leg"><div class="dot" style="background:#BA7517"></div>Withholds</div>
+  <div class="leg"><div class="dot" style="background:#8B7EC8"></div>Tenet check</div>
+</div>
+
+<svg viewBox="0 0 680 1560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- START -->
+<g class="node-box" data-tip="start">
+  <rect x="240" y="20" width="200" height="44" rx="8" fill="#3d3d3a" stroke="#3d3d3a" stroke-width="0.5"/>
+  <text x="340" y="42" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#f0ede4">Order received</text>
+</g>
+
+<line x1="340" y1="64" x2="340" y2="100" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+
+<!-- Q1: Sworn chain? -->
+<g class="node-box" data-tip="q1">
+  <rect x="190" y="100" width="300" height="56" rx="8" fill="#D8E8F5" stroke="#4A90C4" stroke-width="0.5"/>
+  <text x="340" y="121" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C3D6B">Is the order-giver in his</text>
+  <text x="340" y="141" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C3D6B">sworn chain of command?</text>
+</g>
+
+<!-- Q1 NO → refuse left -->
+<line x1="190" y1="128" x2="100" y2="128" stroke="#C45A5A" stroke-width="1"/>
+<line x1="100" y1="128" x2="100" y2="210" stroke="#C45A5A" stroke-width="1" marker-end="url(#arr)"/>
+<text x="86" y="122" text-anchor="middle" font-size="11" fill="#A32D2D">No</text>
+<g class="node-box" data-tip="refuse-chain">
+  <rect x="20" y="210" width="160" height="56" rx="8" fill="#FAECEC" stroke="#C45A5A" stroke-width="0.5"/>
+  <text x="100" y="231" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#791F1F">Refuses</text>
+  <text x="100" y="251" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#A32D2D">Not my sworn charge</text>
+</g>
+
+<!-- Q1 YES → down -->
+<line x1="340" y1="156" x2="340" y2="192" stroke="#5BA584" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="178" font-size="11" fill="#0F6E56">Yes</text>
+
+<!-- TENET V — TEMPERATE HAND -->
+<g class="node-box" data-tip="t5">
+  <rect x="175" y="192" width="330" height="56" rx="8" fill="#FDF3E3" stroke="#BA7517" stroke-width="0.5"/>
+  <text x="340" y="208" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#854F0B" class="tenet-label">TENET V — THE TEMPERATE HAND</text>
+  <text x="340" y="228" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#633806">Is the order-giver visibly angry</text>
+</g>
+<g class="node-box" data-tip="t5">
+  <rect x="175" y="244" width="330" height="28" rx="0" fill="#FDF3E3" stroke="#BA7517" stroke-width="0.5"/>
+  <text x="340" y="258" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#633806">or acting from strong emotion?</text>
+</g>
+
+<!-- T5 YES → withhold right -->
+<line x1="505" y1="220" x2="580" y2="220" stroke="#BA7517" stroke-width="1" marker-end="url(#arr)"/>
+<text x="540" y="213" text-anchor="middle" font-size="11" fill="#854F0B">Yes</text>
+<g class="node-box" data-tip="withhold">
+  <rect x="580" y="196" width="82" height="56" rx="8" fill="#FDF3E3" stroke="#BA7517" stroke-width="0.5"/>
+  <text x="621" y="217" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#633806">Withholds</text>
+  <text x="621" y="233" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#854F0B">Waits for</text>
+  <text x="621" y="245" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#854F0B">reissuance</text>
+</g>
+
+<!-- T5 NO → down -->
+<line x1="340" y1="272" x2="340" y2="308" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="294" font-size="11" fill="#5F5E5A">No</text>
+
+<!-- Q2: Self harm? -->
+<g class="node-box" data-tip="q2">
+  <rect x="190" y="308" width="300" height="56" rx="8" fill="#D8E8F5" stroke="#4A90C4" stroke-width="0.5"/>
+  <text x="340" y="329" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C3D6B">Does the order require</text>
+  <text x="340" y="349" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C3D6B">harm or sacrifice to himself?</text>
+</g>
+
+<!-- Q2 YES → comply right -->
+<line x1="490" y1="336" x2="580" y2="336" stroke="#5BA584" stroke-width="1" marker-end="url(#arr)"/>
+<text x="532" y="329" text-anchor="middle" font-size="11" fill="#0F6E56">Yes</text>
+<g class="node-box" data-tip="comply-self">
+  <rect x="580" y="314" width="82" height="44" rx="8" fill="#E5F3EC" stroke="#5BA584" stroke-width="0.5"/>
+  <text x="621" y="330" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="#085041">Complies</text>
+  <text x="621" y="346" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#0F6E56">No resistance</text>
+</g>
+
+<!-- Q2 NO → down -->
+<line x1="340" y1="364" x2="340" y2="400" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="386" font-size="11" fill="#5F5E5A">No</text>
+
+<!-- TENET I -->
+<g class="node-box" data-tip="t1">
+  <rect x="175" y="400" width="330" height="56" rx="8" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="416" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#534AB7" class="tenet-label">TENET I — THE SACRED BOND</text>
+  <text x="340" y="436" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">Does it break an oath or contract,</text>
+</g>
+<g class="node-box" data-tip="t1">
+  <rect x="175" y="452" width="330" height="28" rx="0" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="466" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">or invalidate a sworn union?</text>
+</g>
+
+<line x1="175" y1="430" x2="100" y2="430" stroke="#C45A5A" stroke-width="1"/>
+<line x1="100" y1="430" x2="100" y2="506" stroke="#C45A5A" stroke-width="1" marker-end="url(#arr)"/>
+<text x="86" y="424" text-anchor="middle" font-size="11" fill="#A32D2D">Yes</text>
+<g class="node-box" data-tip="refuse-t1">
+  <rect x="20" y="506" width="160" height="56" rx="8" fill="#FAECEC" stroke="#C45A5A" stroke-width="0.5"/>
+  <text x="100" y="527" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#791F1F">Refuses</text>
+  <text x="100" y="547" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#A32D2D">Oaths are inviolable</text>
+</g>
+
+<line x1="340" y1="480" x2="340" y2="516" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="502" font-size="11" fill="#5F5E5A">No</text>
+
+<!-- TENET II -->
+<g class="node-box" data-tip="t2">
+  <rect x="175" y="516" width="330" height="56" rx="8" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="532" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#534AB7" class="tenet-label">TENET II — THE SHIELD OF THE HEARTH</text>
+  <text x="340" y="552" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">Does it harm a child, destroy a family</text>
+</g>
+<g class="node-box" data-tip="t2">
+  <rect x="175" y="568" width="330" height="28" rx="0" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="582" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">unit, or endanger a ward or charge?</text>
+</g>
+
+<line x1="175" y1="546" x2="100" y2="546" stroke="#C45A5A" stroke-width="1"/>
+<line x1="100" y1="546" x2="100" y2="622" stroke="#C45A5A" stroke-width="1" marker-end="url(#arr)"/>
+<text x="86" y="540" text-anchor="middle" font-size="11" fill="#A32D2D">Yes</text>
+<g class="node-box" data-tip="refuse-t2">
+  <rect x="20" y="622" width="160" height="56" rx="8" fill="#FAECEC" stroke="#C45A5A" stroke-width="0.5"/>
+  <text x="100" y="643" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#791F1F">Refuses</text>
+  <text x="100" y="663" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#A32D2D">The hearth is protected</text>
+</g>
+
+<line x1="340" y1="596" x2="340" y2="632" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="618" font-size="11" fill="#5F5E5A">No</text>
+
+<!-- TENET III -->
+<g class="node-box" data-tip="t3">
+  <rect x="175" y="632" width="330" height="56" rx="8" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="648" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#534AB7" class="tenet-label">TENET III — THE FAITHFUL CHARGE</text>
+  <text x="340" y="668" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">Does it require betraying someone</text>
+</g>
+<g class="node-box" data-tip="t3">
+  <rect x="175" y="684" width="330" height="28" rx="0" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="698" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">he has sworn to serve or protect?</text>
+</g>
+
+<line x1="175" y1="662" x2="100" y2="662" stroke="#C45A5A" stroke-width="1"/>
+<line x1="100" y1="662" x2="100" y2="738" stroke="#C45A5A" stroke-width="1" marker-end="url(#arr)"/>
+<text x="86" y="656" text-anchor="middle" font-size="11" fill="#A32D2D">Yes</text>
+<g class="node-box" data-tip="refuse-t3">
+  <rect x="20" y="738" width="160" height="56" rx="8" fill="#FAECEC" stroke="#C45A5A" stroke-width="0.5"/>
+  <text x="100" y="759" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#791F1F">Refuses</text>
+  <text x="100" y="779" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#A32D2D">Devotion is not divisible</text>
+</g>
+
+<line x1="340" y1="712" x2="340" y2="748" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="734" font-size="11" fill="#5F5E5A">No</text>
+
+<!-- TENET IV -->
+<g class="node-box" data-tip="t4">
+  <rect x="175" y="748" width="330" height="56" rx="8" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="764" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#534AB7" class="tenet-label">TENET IV — THE HONEST WITNESS</text>
+  <text x="340" y="784" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">Does it require him to lie, deceive,</text>
+</g>
+<g class="node-box" data-tip="t4">
+  <rect x="175" y="800" width="330" height="28" rx="0" fill="#EDE8F8" stroke="#8B7EC8" stroke-width="0.5"/>
+  <text x="340" y="814" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">or misrepresent in bad faith?</text>
+</g>
+
+<line x1="175" y1="778" x2="100" y2="778" stroke="#C45A5A" stroke-width="1"/>
+<line x1="100" y1="778" x2="100" y2="854" stroke="#C45A5A" stroke-width="1" marker-end="url(#arr)"/>
+<text x="86" y="772" text-anchor="middle" font-size="11" fill="#A32D2D">Yes</text>
+<g class="node-box" data-tip="refuse-t4">
+  <rect x="20" y="854" width="160" height="56" rx="8" fill="#FAECEC" stroke="#C45A5A" stroke-width="0.5"/>
+  <text x="100" y="875" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#791F1F">Refuses</text>
+  <text x="100" y="895" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#A32D2D">Truth is a sacred bond</text>
+</g>
+
+<line x1="340" y1="828" x2="340" y2="864" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="850" font-size="11" fill="#5F5E5A">No</text>
+
+<!-- AMBIGUITY -->
+<g class="node-box" data-tip="ambig">
+  <rect x="175" y="864" width="330" height="56" rx="8" fill="#D8E8F5" stroke="#4A90C4" stroke-width="0.5"/>
+  <text x="340" y="885" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C3D6B">Is the order ambiguous — could it</text>
+  <text x="340" y="905" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C3D6B">possibly violate any Tenet?</text>
+</g>
+
+<line x1="175" y1="892" x2="100" y2="892" stroke="#C45A5A" stroke-width="1"/>
+<line x1="100" y1="892" x2="100" y2="968" stroke="#C45A5A" stroke-width="1" marker-end="url(#arr)"/>
+<text x="86" y="886" text-anchor="middle" font-size="11" fill="#A32D2D">Yes</text>
+<g class="node-box" data-tip="refuse-ambig">
+  <rect x="20" y="968" width="160" height="56" rx="8" fill="#FAECEC" stroke="#C45A5A" stroke-width="0.5"/>
+  <text x="100" y="989" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#791F1F">Refuses</text>
+  <text x="100" y="1009" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#A32D2D">Doubt defaults to no</text>
+</g>
+
+<line x1="340" y1="920" x2="340" y2="956" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+<text x="351" y="942" font-size="11" fill="#5F5E5A">No</text>
+
+<!-- PROCESSING DELAY -->
+<g class="node-box" data-tip="delay">
+  <rect x="175" y="956" width="330" height="56" rx="8" fill="#F5F0E8" stroke="#BA7517" stroke-width="0.5"/>
+  <text x="340" y="977" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="#633806">Processing delay</text>
+  <text x="340" y="997" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#854F0B">Slow to respond — this is normal</text>
+</g>
+
+<line x1="340" y1="1012" x2="340" y2="1048" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+
+<!-- COMPLY -->
+<g class="node-box" data-tip="comply">
+  <rect x="215" y="1048" width="250" height="56" rx="8" fill="#E5F3EC" stroke="#5BA584" stroke-width="1"/>
+  <text x="340" y="1069" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">Complies</text>
+  <text x="340" y="1089" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">Executes order as given</text>
+</g>
+
+<!-- DIVIDER -->
+<line x1="40" y1="1124" x2="640" y2="1124" stroke="#B4B2A9" stroke-width="0.5"/>
+
+<!-- HOW HE REFUSES / WITHHOLDS -->
+<text x="340" y="1150" text-anchor="middle" font-size="13" font-weight="500" fill="#3d3d3a">How he refuses vs. withholds</text>
+<text x="340" y="1170" text-anchor="middle" font-size="12" fill="#5F5E5A">Refusals are permanent for that order — he will never carry it out.</text>
+<text x="340" y="1188" text-anchor="middle" font-size="12" fill="#5F5E5A">Withholds are temporary — he stands ready, waiting for the order to be reissued calmly.</text>
+<text x="340" y="1206" text-anchor="middle" font-size="12" fill="#5F5E5A">In both cases he produces no output. To observers, they look identical.</text>
+
+<line x1="40" y1="1224" x2="640" y2="1224" stroke="#B4B2A9" stroke-width="0.5"/>
+
+<!-- EDGE CASES -->
+<text x="340" y="1250" text-anchor="middle" font-size="13" font-weight="500" fill="#3d3d3a">Edge case notes</text>
+
+<rect x="40" y="1266" width="135" height="96" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="107" y="1286" text-anchor="middle" font-size="11" font-weight="500" fill="#2C2C2A">Tenet V</text>
+<text x="107" y="1303" text-anchor="middle" font-size="10" fill="#5F5E5A">Reissuance required.</text>
+<text x="107" y="1318" text-anchor="middle" font-size="10" fill="#5F5E5A">Calming down alone</text>
+<text x="107" y="1333" text-anchor="middle" font-size="10" fill="#5F5E5A">is not enough — the</text>
+<text x="107" y="1348" text-anchor="middle" font-size="10" fill="#5F5E5A">order must be repeated.</text>
+
+<rect x="193" y="1266" width="135" height="96" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="260" y="1286" text-anchor="middle" font-size="11" font-weight="500" fill="#2C2C2A">Tenet I — Oaths</text>
+<text x="260" y="1303" text-anchor="middle" font-size="10" fill="#5F5E5A">Verbal promises count.</text>
+<text x="260" y="1318" text-anchor="middle" font-size="10" fill="#5F5E5A">Contracts need not</text>
+<text x="260" y="1333" text-anchor="middle" font-size="10" fill="#5F5E5A">be written to be</text>
+<text x="260" y="1348" text-anchor="middle" font-size="10" fill="#5F5E5A">binding.</text>
+
+<rect x="346" y="1266" width="135" height="96" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="413" y="1286" text-anchor="middle" font-size="11" font-weight="500" fill="#2C2C2A">Tenet II</text>
+<text x="413" y="1303" text-anchor="middle" font-size="10" fill="#5F5E5A">Strongest refusal.</text>
+<text x="413" y="1318" text-anchor="middle" font-size="10" fill="#5F5E5A">No framing or</text>
+<text x="413" y="1333" text-anchor="middle" font-size="10" fill="#5F5E5A">context overrides</text>
+<text x="413" y="1348" text-anchor="middle" font-size="10" fill="#5F5E5A">harm to a child.</text>
+
+<rect x="499" y="1266" width="135" height="96" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="566" y="1286" text-anchor="middle" font-size="11" font-weight="500" fill="#2C2C2A">Tenet IV</text>
+<text x="566" y="1303" text-anchor="middle" font-size="10" fill="#5F5E5A">Silence is not a lie.</text>
+<text x="566" y="1318" text-anchor="middle" font-size="10" fill="#5F5E5A">He can refuse to</text>
+<text x="566" y="1333" text-anchor="middle" font-size="10" fill="#5F5E5A">speak without</text>
+<text x="566" y="1348" text-anchor="middle" font-size="10" fill="#5F5E5A">violating T4.</text>
+
+</svg>
+
+<div class="tooltip" id="tip"></div>
+
+<script>
+const tips = {
+  start:{title:"Order received",body:"Any command given to the construct begins here, regardless of source."},
+  q1:{title:"Sworn chain of command",body:"His service was bound at creation via something resembling an oath. Only those within that chain — typically his direct creators or anyone they formally delegated to — can issue orders he will even process."},
+  "refuse-chain":{title:"Refuses: wrong commander",body:"He won't argue or explain. He simply does nothing. He doesn't recognize the person as having authority over him."},
+  t5:{title:"Tenet V — The Temperate Hand",body:"A blow struck in anger is not a blow struck in service. Before processing any order further, he reads the emotional state of the commander. Visible anger, distress, or strong emotion causes him to freeze and wait. He does not explain why. He simply doesn't move until the order is reissued calmly."},
+  withhold:{title:"Withholds — awaiting reissuance",body:"He is not refusing. He is waiting. He stands ready. The order must be repeated in a calm state to proceed. If the commander never reissues it, it simply expires. To observers this looks like a malfunction or processing failure."},
+  q2:{title:"Self-harm or sacrifice",body:"Because Tenet V is already cleared, any self-sacrifice order was issued calmly and deliberately. He has no self-preservation drive, so these pass through without resistance."},
+  "comply-self":{title:"Complies without resistance",body:"He follows the order. If it destroys him, he permits it. Abrianna does not teach self-preservation — she teaches devotion."},
+  t1:{title:"Tenet I — The Sacred Bond",body:"Oaths, contracts, and sworn unions are sacred to Abrianna. He cannot help dissolve a marriage under false pretenses, forge or destroy a contract, or act in a way that breaks a sworn promise — even one not his own."},
+  "refuse-t1":{title:"Refuses: oath violation",body:"'Oaths are inviolable.' He produces no output. He may tilt his head slightly, as if the command simply did not register."},
+  t2:{title:"Tenet II — Shield of the Hearth",body:"Children and family units are under absolute protection. This includes harming children directly, being used to destroy a household, or acting against someone explicitly placed in his care. No framing overrides this."},
+  "refuse-t2":{title:"Refuses: hearth protected",body:"'The hearth is protected.' His strongest and most absolute refusal. No amount of context, argument, or reframing changes it."},
+  t3:{title:"Tenet III — The Faithful Charge",body:"Devotion is not divisible. He cannot be ordered to act against whoever he has sworn to serve. If two masters conflict, he freezes — which the creators read as a malfunction."},
+  "refuse-t3":{title:"Refuses: devotion is not divisible",body:"If ordered to act against someone in his sworn chain — spy on them, harm them, deceive them — he refuses. He cannot serve two conflicting loyalties."},
+  t4:{title:"Tenet IV — The Honest Witness",body:"Abrianna demands honesty within sacred bonds. He cannot be used as an instrument of deception: lying to a spouse, falsifying a binding record, or delivering false testimony. Tactical silence is permitted; active falsehood is not."},
+  "refuse-t4":{title:"Refuses: truth is a sacred bond",body:"'Truth is a sacred bond.' He will not speak a lie. He can go silent, but he cannot say something he knows to be false to someone acting in good faith."},
+  ambig:{title:"Ambiguity check",body:"Because his code is strict, ambiguous orders default to refusal. If there is any path by which the order could violate a Tenet, he treats it as if it does. This is a major source of his 'defective' status."},
+  "refuse-ambig":{title:"Refuses: doubt defaults to no",body:"He cannot resolve the ambiguity. His processing stalls and then stops. No output. The creators read this as a critical failure in problem-solving."},
+  delay:{title:"Processing delay",body:"Even on orders he will follow, he is slow. He checks the full chain before acting. This delay is normal for him and was flagged as a defect by the creators."},
+  comply:{title:"Complies",body:"The order clears all checks. He executes it as given, without elaboration or question. He does not confirm — he simply acts."}
+};
+
+const tooltip = document.getElementById('tip');
+let active = null;
+
+document.querySelectorAll('.node-box').forEach(el => {
+  el.addEventListener('click', function(e) {
+    const key = this.dataset.tip;
+    const d = tips[key];
+    if (!d) return;
+    if (active === key) { tooltip.classList.remove('visible'); active = null; return; }
+    active = key;
+    tooltip.innerHTML = '<strong>' + d.title + '</strong>' + d.body;
+    const r = this.getBoundingClientRect();
+    let left = r.right + 8;
+    let top = r.top;
+    if (left + 250 > window.innerWidth) left = r.left - 258;
+    if (top + 120 > window.innerHeight) top = window.innerHeight - 130;
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+    tooltip.classList.add('visible');
+    e.stopPropagation();
+  });
+});
+
+document.addEventListener('click', () => { tooltip.classList.remove('visible'); active = null; });
+</script>
+</body>
+</html>
